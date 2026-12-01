@@ -64,24 +64,23 @@
       b.setAttribute('aria-current', String((name || '') === b.dataset.name)));
   }
 
-  /** Fills one side menu with "All" plus every department or scheme in that dashboard's own dropdown. */
+  /** Fills one side menu with every department or scheme in that dashboard's own dropdown. The top button (Departments / Schemes) shows the overall totals. */
   function buildMenu(key, doc) {
     const list = $(SUB[key].list);
     const select = doc.getElementById(SUB[key].select);
     if (!select || list.childElementCount) return;
-    const add = (text, name) => {
+    const add = name => {
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = text;
+      b.textContent = name;
       b.dataset.name = name;
-      b.addEventListener('click', () => openPick(key, name === '' ? null : name));
+      b.addEventListener('click', () => openPick(key, name));
       li.appendChild(b);
       list.appendChild(li);
     };
-    add(key === 'dept' ? 'All departments' : 'All schemes', '');
     const names = [...select.options].slice(1).map(o => o.textContent.trim()).filter(n => n && n !== 'Not specified');
-    for (const n of names) add(n, n);
+    for (const n of names) add(n);
   }
 
   async function onFrameLoad(key) {
